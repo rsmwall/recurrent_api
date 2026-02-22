@@ -4,14 +4,40 @@ default: &default
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
 development:
-  <<: *default
-  database: recurrent_api_development
+  primary:
+    <<: *default
+    database: recurrent_api_development
+  cable:
+    <<: *default
+    database: recurrent_api_development_cable
+  queue:
+    <<: *default
+    database: recurrent_api_development_queue
+  cache:
+    <<: *default
+    database: recurrent_api_development_cache
 
 test:
-  <<: *default
-  database: recurrent_api_test
+  primary:
+    <<: *default
+    database: recurrent_api_test
+  cable:
+    <<: *default
+    database: recurrent_api_test_cable
+  queue:
+    <<: *default
+    database: recurrent_api_test_queue
+  cache:
+    <<: *default
+    database: recurrent_api_test_cache
 
 production:
-  <<: *default
-  database: recurrent_api_production
-  url: <%= ENV['DATABASE_URL'] %>
+  primary: &primary_production
+    <<: *default
+    url: <%= ENV['DATABASE_URL'] %>
+  cable:
+    <<: *primary_production
+  queue:
+    <<: *primary_production
+  cache:
+    <<: *primary_production
